@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "estudiantes",
+  "info": {
+    "singularName": "estudiante",
+    "pluralName": "estudiantes",
+    "displayName": "Estudiante"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombreEstudiante": {
+      "type": "string",
+      "maxLength": 50,
+      "required": true
+    },
+    "apellidoEstudiante": {
+      "type": "string",
+      "maxLength": 50,
+      "required": true
+    },
+    "fechaNacimiento": {
+      "type": "date",
+      "required": true
+    },
+    "emailEstudiante": {
+      "type": "email",
+      "required": true,
+      "unique": true,
+      "maxLength": 80
+    },
+    "telefonoEstudiante": {
+      "type": "string",
+      "required": true,
+      "maxLength": 20
+    },
+    "matriculas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::matricula.matricula",
+      "mappedBy": "FkEstudiante"
+    }
+  }
+}

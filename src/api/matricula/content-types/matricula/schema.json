@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "matriculas",
+  "info": {
+    "singularName": "matricula",
+    "pluralName": "matriculas",
+    "displayName": "Matricula"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fechaMatricula": {
+      "type": "date",
+      "required": true
+    },
+    "periodoMatricula": {
+      "type": "string",
+      "required": true
+    },
+    "FkEstudiante": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::estudiante.estudiante",
+      "inversedBy": "matriculas"
+    },
+    "FkCurso": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::curso.curso",
+      "inversedBy": "matriculas"
+    }
+  }
+}

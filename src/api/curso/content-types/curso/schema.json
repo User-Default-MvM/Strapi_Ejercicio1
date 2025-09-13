@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cursos",
+  "info": {
+    "singularName": "curso",
+    "pluralName": "cursos",
+    "displayName": "Curso"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombreCurso": {
+      "type": "string",
+      "required": true
+    },
+    "descripcionCurso": {
+      "type": "richtext"
+    },
+    "fechaInicioCurso": {
+      "type": "date",
+      "required": true
+    },
+    "fechaFinCurso": {
+      "type": "date",
+      "required": true
+    },
+    "creditosCurso": {
+      "type": "integer",
+      "required": true
+    },
+    "capacidad_maxima": {
+      "type": "integer",
+      "required": true
+    },
+    "matriculas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::matricula.matricula",
+      "mappedBy": "FkCurso"
+    }
+  }
+}
